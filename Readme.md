@@ -7,7 +7,7 @@ Modern machine learning stacks are shockingly indulgent. Addition, multiplicatio
 As known from the literatur([All elementary functions from a single operator](https://arxiv.org/pdf/2603.21852)), elementary functions can be expressed through the mighty operation:
 
 $$
-\operatorname{EML}(a, b) = e^a - \log b
+\mathrm{EML}(a, b) = e^a - \log b
 $$
 
 So why build hardware that supports many operations when we can simply support one?
@@ -15,18 +15,17 @@ So why build hardware that supports many operations when we can simply support o
 From this single operator we can recover the usual suspects:
 
 $$
-\exp(x) = \operatorname{EML}(x, 1)
+\exp(x) = \mathrm{EML}(x, 1)
 $$
 
 $$
-\log(x)
-=
-\operatorname{EML}
+\log(x) =
+\mathrm{EML}
 \left(
 1,
-\operatorname{EML}
+\mathrm{EML}
 \left(
-\operatorname{EML}(1, x),
+\mathrm{EML}(1, x),
 1
 \right)
 \right)
@@ -35,9 +34,8 @@ $$
 and then rebuild arithmetic on top:
 
 $$
-x - y
-=
-\operatorname{EML}
+x - y =
+\mathrm{EML}
 \left(
 \log x,
 \exp y
@@ -45,10 +43,12 @@ x - y
 $$
 
 $$
-xy
-=
+xy =
 \exp\left(\log x + \log y\right)
 $$
+
+and so on.
+
 
 This project is a small educational experiment showing that a micrograd-like autograd engine can be rebuilt around `EML`.
 
